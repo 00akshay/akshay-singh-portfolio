@@ -1,0 +1,56 @@
+@import url("https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap");
+@import "./styles/theme.css";
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-bg font-body text-text antialiased;
+    background-image: radial-gradient(circle at top left, rgba(19, 181, 165, 0.08), transparent 32%),
+      radial-gradient(circle at right, rgba(245, 158, 11, 0.08), transparent 20%);
+    min-height: 100vh;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  ::selection {
+    background: rgba(19, 181, 165, 0.24);
+  }
+}
+
+@layer components {
+  .shell {
+    @apply mx-auto w-full max-w-7xl px-5 sm:px-6 lg:px-8;
+  }
+
+  .glass-panel {
+    @apply border border-white/10 bg-panel/75 shadow-glass backdrop-blur-xl;
+  }
+
+  .section-card {
+    @apply glass-panel rounded-[28px];
+  }
+
+  .section-spacing {
+    @apply py-16 sm:py-20;
+  }
+
+  .pill {
+    @apply inline-flex items-center rounded-full border border-border/70 bg-panel-soft/70 px-3 py-1 text-xs font-semibold uppercase tracking-[0.18em] text-muted;
+  }
+
+  .text-gradient {
+    background: linear-gradient(120deg, rgb(var(--color-accent)), rgb(var(--color-warning)));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+}

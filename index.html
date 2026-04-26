@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>%VITE_NAME% | %VITE_TITLE% Portfolio</title>
+    <link rel="icon" type="image/svg+xml" href="/akshay-monogram.svg" /> <link rel="apple-touch-icon" href="/akshay-monogram.svg" />
+    <meta
+      name="description"
+      content="%VITE_DESCRIPTION%"
+    />
+    <meta
+      name="keywords"
+      content="%VITE_KEYWORDS%"
+    />
+    <meta name="theme-color" content="#07131f" />
+    <meta property="og:title" content="%VITE_NAME% | %VITE_TITLE% Portfolio" />
+    <meta
+      property="og:description"
+      content="%VITE_DESCRIPTION%"
+    />
+    <meta property="og:type" content="website" />
+    <script>
+      (function () {
+        var savedTheme = window.localStorage.getItem("portfolio-theme");
+        var prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+        document.documentElement.dataset.theme = savedTheme || (prefersDark ? "dark" : "light");
+      })();
+    </script>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "%VITE_NAME%",
+        "jobTitle": "%VITE_TITLE%",
+        "address": {
+          "@type": "PostalAddress",
+          "addressCountry": "%VITE_COUNTRY%"
+        },
+        "alumniOf": {
+          "@type": "CollegeOrUniversity",
+          "name": "Bachelor of Technology"
+        },
+        "description": "%VITE_DESCRIPTION%"
+      }
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>
